@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+
+import platform
+import GPUtil
+import re
+
+def get_cpu_info_linux():
+    try:
+        with open('/proc/cpuinfo', 'r') as f:
+            content = f.read()
+            
+        # Ищем модель процессора
+        model_match = re.search(r'model name\s*:\s*(.+)', content)
+        if model_match:
+            return model_match.group(1)
+        
+        # Альтернативные варианты
+        cpu_match = re.search(r'Hardware\s*:\s*(.+)', content)
+        if cpu_match:
+            return cpu_match.group(1)
+        
+        cpu_match = re.search(r'Processor\s*:\s*(.+)', content)
+        if cpu_match:
+            return cpu_match.group(1)
+            
+    except Exception as e:
+        print(f"Error reading cpuinfo: {e}")
+    
+    return platform.processor() or "Unknown"
+
+# Ваш код с исправлением
+print(f'ඞ SusFetch ඞ')
+print(f'SUStem: {platform.system()} {platform.release()}')
+print(f'SUScessor: {get_cpu_info_linux()}')
+
+# GPU
+try:
+    gpus = GPUtil.getGPUs()
+    for gpu in gpus:
+        print(f'SUSpu: {gpu.name} with {gpu.memoryTotal}MB SUSory')
+except:
+    print('SUSpu: Not detected')
+
+#print('  /$$$$$$                                                    /$$$$$$   /$$           /$$                           /$$                 /$$')
+#print(' /$$__  $$                                                  /$$__  $$ | $$          | $$                          | $$                | $$')
+#print('| $$  \__/ /$$   /$$  /$$$$$$$  /$$$$$$$  /$$$$$$  /$$$$$$ | $$  \__//$$$$$$        | $$       /$$   /$$  /$$$$$$$| $$$$$$$   /$$$$$$ | $$')
+#print('|  $$$$$$ | $$  | $$ /$$_____/ /$$_____/ /$$__  $$|____  $$| $$$$   |_  $$_/        | $$      | $$  | $$ /$$_____/| $$__  $$ /$$__  $$| $$')
+#print(' \____  $$| $$  | $$|  $$$$$$ | $$      | $$  \__/ /$$$$$$$| $$_/     | $$          | $$      | $$  | $$| $$      | $$  \ $$| $$$$$$$$|__/')
+#print(' /$$  \ $$| $$  | $$ \____  $$| $$      | $$      /$$__  $$| $$       | $$ /$$      | $$      | $$  | $$| $$      | $$  | $$| $$_____/    ')
+#print('|  $$$$$$/|  $$$$$$/ /$$$$$$$/|  $$$$$$$| $$     |  $$$$$$$| $$       |  $$$$/      | $$$$$$$$|  $$$$$$/|  $$$$$$$| $$  | $$|  $$$$$$$ /$$')
+#print(' \______/  \______/ |_______/  \_______/|__/      \_______/|__/        \___/        |________/ \______/  \_______/|__/  |__/ \_______/|__/')
