@@ -1,0 +1,19 @@
+[package]
+name = "susfetch"
+version = "2.0.0"
+edition = "2021"
+rust-version = "1.74"
+description = "Very SUS fetch for your system"
+repository = "https://github.com/K1rly5677567567/susfetch"
+readme = "README.md"
+keywords = ["fetch", "system-information", "neofetch", "cli"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
